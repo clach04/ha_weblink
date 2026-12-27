@@ -28,6 +28,14 @@ If looking for a simple launcher dashboard take a look at:
 
     python -m pip install pyyaml
 
+Alternatively, install StrictYAML on Python 3:
+
+    python -m pip install strictyaml
+
+PyYAML takes precedence if both are installed. StrictYAML reads UTF-8 files
+and treats scalar values as strings. Use block-style YAML like `sample.yaml`
+with this parser, as it rejects flow collections and anchors.
+
 ## Usage
 
     python ha_weblink.py sample.yaml > sample.html

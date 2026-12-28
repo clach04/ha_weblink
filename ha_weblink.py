@@ -13,7 +13,16 @@ except ImportError:
 from pprint import pprint
 import sys
 
-import yaml  # pip install pyyaml
+try:
+    from yaml import safe_load as load_yaml
+except ImportError:
+    try:
+        import strictyaml
+    except ImportError:
+        sys.exit("Install PyYAML or StrictYAML to read the weblink file.")
+
+    def load_yaml(stream):
+        return strictyaml.load(stream.read().decode('utf-8-sig')).data
 
 
 template_head = """<!DOCTYPE html>
@@ -158,8 +167,8 @@ try:
     yaml_file_name = argv[1]
 except IndexError:
     yaml_file_name = 'data.yaml'
-with open(yaml_file_name, 'r') as stream:
-    data = yaml.safe_load(stream)
+with open(yaml_file_name, 'rb') as stream:
+    data = load_yaml(stream)
     data = data['weblink']['entities']
     #print(data)  # DEBUG
     #pprint(data)  # DEBUG
